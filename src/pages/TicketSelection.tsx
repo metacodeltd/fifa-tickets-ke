@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Header } from "@/components/Header";
 import { Event, CartItem } from "@/types/event";
 import { useToast } from "@/hooks/use-toast";
+import kenyaVsGambia from "@/assets/kenya-vs-gambia.jpeg";
+import kenyaVsSeychelles from "@/assets/kenya-vs-seychelles.jpeg";
 
 // Mock data - same as Events page for consistency
 const mockEvents: Event[] = [
@@ -23,10 +25,10 @@ const mockEvents: Event[] = [
       away: { name: "Gambia", flag: "🇬🇲" }
     },
     categories: [
-      { id: "1", name: "Regular", price: 300, currency: "KES", available: 100 },
-      { id: "2", name: "Silver", price: 500, currency: "KES", available: 50 },
-      { id: "3", name: "VIP", price: 2000, currency: "KES", available: 20 },
-      { id: "4", name: "VVIP", price: 5000, currency: "KES", available: 10 }
+      { id: "1", name: "Regular", price: 300, currency: "KES", available: 1000 },
+      { id: "2", name: "Silver", price: 500, currency: "KES", available: 500 },
+      { id: "3", name: "VIP", price: 2000, currency: "KES", available: 200 },
+      { id: "4", name: "VVIP", price: 5000, currency: "KES", available: 100 }
     ]
   },
   {
@@ -50,6 +52,12 @@ const mockEvents: Event[] = [
     ]
   }
 ];
+
+// Map event IDs to images
+const eventImages: Record<string, string> = {
+  "1": kenyaVsGambia,
+  "2": kenyaVsSeychelles,
+};
 
 const TicketSelection = () => {
   const { eventId } = useParams<{ eventId: string }>();
@@ -168,7 +176,7 @@ const TicketSelection = () => {
           {/* Event Poster */}
           <div className="mb-4 lg:mb-0">
             <img 
-              src={event.image || "https://s3.amazonaws.com/tikiti.ke/01K3TG4B17ADWFSYH0WE7PS33Z.jpeg"} 
+              src={eventImages[event.id] || kenyaVsGambia} // Use local asset
               alt={event.title}
               className="w-full h-auto rounded-lg"
             />
@@ -194,7 +202,8 @@ const TicketSelection = () => {
                     max={category.available}
                     value={quantities[category.id] || 0}
                     onChange={(e) => handleQuantityChange(category.id, parseInt(e.target.value) || 0)}
-                    className="w-12 h-8 text-center text-xs border-gray-300"
+                    className="w-12 h-8 text-center text-xs border-gray-300 text-black"
+                    style={{ color: "#000" }}
                   />
                   <Button
                     className="h-8 px-4 text-xs font-semibold rounded bg-tikiti-yellow hover:bg-tikiti-yellow/90 text-black"

@@ -8,6 +8,10 @@ import Events from "./pages/Events";
 import TicketSelection from "./pages/TicketSelection";
 import Checkout from "./pages/Checkout";
 import NotFound from "./pages/NotFound";
+import PaymentProcessingPage from "./pages/PaymentProcessingPage";
+import PaymentFailedPage from "./pages/PaymentFailedPage";
+import TicketPage from "./pages/TicketPage"; // Add this import
+
 
 const queryClient = new QueryClient();
 
@@ -22,6 +26,10 @@ const App = () => (
           <Route path="/events" element={<Events />} />
           <Route path="/event/:eventId" element={<TicketSelection />} />
           <Route path="/checkout/:eventId" element={<Checkout />} />
+          <Route path="/payment-processing" element={<PaymentProcessingPage />} />
+          <Route path="/payment-failed" element={<PaymentFailedPage />} />
+          <Route path="/ticket" element={<TicketPage />} />
+          
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

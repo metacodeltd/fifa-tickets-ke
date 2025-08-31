@@ -11,8 +11,8 @@ export const EventCard = ({ event }: EventCardProps) => {
   const navigate = useNavigate();
 
   const handleViewEvent = () => {
-    // Navigate to ticket selection page
-    navigate(`/event/${event.id}`);
+    // Pass the full event object (including teams) in navigation state
+    navigate(`/event/${event.id}`, { state: { event } });
   };
 
   return (

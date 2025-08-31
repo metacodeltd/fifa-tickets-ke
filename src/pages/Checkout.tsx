@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Header } from "@/components/Header";
 import { Event, CartItem, BillingDetails } from "@/types/event";
 import { useToast } from "@/hooks/use-toast";
+import { payHeroService } from "@/lib/payhero-service"; // Add this import at the top
 
 const Checkout = () => {
   const { eventId } = useParams<{ eventId: string }>();
@@ -72,60 +73,55 @@ const Checkout = () => {
     setProcessing(true);
 
     try {
-      // TODO: Backend integration - Complete order process
-      // 1. Save order to Supabase
-      // const { data: order, error: orderError } = await supabase
-      //   .from('orders')
-      //   .insert({
-      //     event_id: eventId,
-      //     items: cartItems,
-      //     billing_details: billingDetails,
-      //     total: calculateSubtotal(),
-      //     status: 'pending'
-      //   })
-      //   .select()
-      //   .single();
-
-      // if (orderError) throw orderError;
-
-      // 2. Initiate M-Pesa STK Push
-      // const { data: paymentResponse, error: paymentError } = await supabase.functions.invoke('mpesa-stk-push', {
-      //   body: {
-      //     phone: billingDetails.phone,
-      //     amount: calculateSubtotal(),
-      //     orderId: order.id,
-      //     description: `Tikiti - ${event.title} tickets`
-      //   }
-      // });
-
-      // if (paymentError) throw paymentError;
-
-      // 3. Handle payment success
-      // - Update order status to 'completed'
-      // - Generate and send e-ticket via email
-      // - Redirect to success page
-
-      // Mock successful payment for demo
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      toast({
-        title: "Payment Successful!",
-        description: "Your e-ticket has been sent to your email.",
+      // Initiate M-Pesa STK Push via PayHero
+      const response = await payHeroService.initiateSTKPush({
+        amount: calculateSubtotal(),
+        currency: "KES",
+        customerName: billingDetails.name,
+        phoneNumber: billingDetails.phone,
+        provider: "MPESA"
       });
 
-      // Show success message
-      toast({
-        title: "Order completed successfully!",
-        description: "Check your phone for M-Pesa confirmation and email for e-ticket.",
-      });
+      if (response.success) {
+        // Prepare ticket data
+        const ticketData = {
+          ticketId: response.reference,
+          matchDate: event.date,
+          matchTime: event.time,
+          teamA: event.teams.home.name,
+          teamB: event.teams.away.name,
+          venue: "MOI INTERNATIONAL\nSPORTS CENTRE",
+          ticketType: event.categories.find(c => c.id === cartItems[0].categoryId)?.name || "Regular",
+          quantity: cartItems[0].quantity,
+          totalAmount: calculateSubtotal().toLocaleString(),
+          holderEmail: billingDetails.email,
+          holderName: billingDetails.name,
+          gate: "Gate 1",
+          section: "17-Lower",
+          row: "10",
+          gateOpenTime: event.gateOpenTime || "15:00"
+        };
 
-      // Navigate back to events page
-      setTimeout(() => {
-        navigate('/');
-      }, 3000);
-
+        navigate("/payment-processing", {
+          state: {
+            transactionId: response.reference,
+            ticketData,
+            amount: calculateSubtotal(),
+            phone: billingDetails.phone,
+            orderId: response.reference
+          }
+        });
+      } else {
+        // Redirect to payment failed page
+        navigate("/payment-failed", {
+          state: {
+            orderId: response.reference,
+            amount: calculateSubtotal(),
+            error: response.error?.message || "Payment initiation failed"
+          }
+        });
+      }
     } catch (error) {
-      console.error('Order processing error:', error);
       toast({
         title: "Payment failed",
         description: "There was an error processing your payment. Please try again.",

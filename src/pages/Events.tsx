@@ -19,10 +19,10 @@ const mockEvents: Event[] = [
       away: { name: "Gambia", flag: "🇬🇲" }
     },
     categories: [
-      { id: "1", name: "Regular", price: 300, currency: "KES", available: 100 },
-      { id: "2", name: "Silver", price: 500, currency: "KES", available: 50 },
-      { id: "3", name: "VIP", price: 2000, currency: "KES", available: 20 },
-      { id: "4", name: "VVIP", price: 5000, currency: "KES", available: 10 }
+      { id: "1", name: "Regular", price: 300, currency: "KES", available: 1000 },
+      { id: "2", name: "Silver", price: 500, currency: "KES", available: 500 },
+      { id: "3", name: "VIP", price: 2000, currency: "KES", available: 200 },
+      { id: "4", name: "VVIP", price: 5000, currency: "KES", available: 100 }
     ]
   },
   {
@@ -52,27 +52,7 @@ const Events = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // TODO: Backend integration - fetch from Supabase
-    // const fetchEvents = async () => {
-    //   try {
-    //     const { data, error } = await supabase
-    //       .from('events')
-    //       .select(`
-    //         *,
-    //         ticket_categories (*)
-    //       `)
-    //       .order('date', { ascending: true });
-    //     
-    //     if (error) throw error;
-    //     setEvents(data || []);
-    //   } catch (error) {
-    //     console.error('Error fetching events:', error);
-    //   } finally {
-    //     setLoading(false);
-    //   }
-    // };
-    // fetchEvents();
-
+   
     // Mock data for now
     setTimeout(() => {
       setEvents(mockEvents);
