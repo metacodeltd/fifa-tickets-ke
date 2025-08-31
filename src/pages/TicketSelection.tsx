@@ -25,10 +25,10 @@ const mockEvents: Event[] = [
       away: { name: "Gambia", flag: "🇬🇲" }
     },
     categories: [
-      { id: "1", name: "Regular", price: 300, currency: "KES", available: 1000 },
-      { id: "2", name: "Silver", price: 500, currency: "KES", available: 500 },
-      { id: "3", name: "VIP", price: 2000, currency: "KES", available: 200 },
-      { id: "4", name: "VVIP", price: 5000, currency: "KES", available: 100 }
+       { id: "1", name: "Regular", price: 150, currency: "KES", available: 100 },
+      { id: "2", name: "Silver", price: 200, currency: "KES", available: 50 },
+      { id: "3", name: "VIP", price: 500, currency: "KES", available: 20 },
+      { id: "4", name: "VVIP", price: 1000, currency: "KES", available: 10 }
     ]
   },
   {
@@ -45,10 +45,10 @@ const mockEvents: Event[] = [
       away: { name: "Seychelles", flag: "🇸🇨" }
     },
     categories: [
-      { id: "1", name: "Regular", price: 300, currency: "KES", available: 100 },
-      { id: "2", name: "Silver", price: 500, currency: "KES", available: 50 },
-      { id: "3", name: "VIP", price: 2000, currency: "KES", available: 20 },
-      { id: "4", name: "VVIP", price: 5000, currency: "KES", available: 10 }
+      { id: "1", name: "Regular", price: 150, currency: "KES", available: 100 },
+      { id: "2", name: "Silver", price: 200, currency: "KES", available: 50 },
+      { id: "3", name: "VIP", price: 500, currency: "KES", available: 20 },
+      { id: "4", name: "VVIP", price: 1000, currency: "KES", available: 10 }
     ]
   }
 ];
@@ -81,28 +81,7 @@ const TicketSelection = () => {
   }, [quantities]);
 
   useEffect(() => {
-    // TODO: Backend integration - fetch specific event from Supabase
-    // const fetchEvent = async () => {
-    //   try {
-    //     const { data, error } = await supabase
-    //       .from('events')
-    //       .select(`
-    //         *,
-    //         ticket_categories (*)
-    //       `)
-    //       .eq('id', eventId)
-    //       .single();
-    //     
-    //     if (error) throw error;
-    //     setEvent(data);
-    //   } catch (error) {
-    //     console.error('Error fetching event:', error);
-    //     navigate('/');
-    //   } finally {
-    //     setLoading(false);
-    //   }
-    // };
-    // fetchEvent();
+   
 
     // Mock data for now
     const foundEvent = mockEvents.find(e => e.id === eventId);
