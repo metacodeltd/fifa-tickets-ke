@@ -2,7 +2,8 @@ import { EventCard } from "@/components/EventCard";
 import { Header } from "@/components/Header";
 import { Event } from "@/types/event";
 import { useEffect, useState } from "react";
-
+import kenyaVsGambia from "@/assets/kenya-vs-gambia.jpeg";
+import kenyaVsSeychelles from "@/assets/kenya-vs-seychelles.jpeg";
 // Mock data - TODO: Replace with Supabase integration
 const mockEvents: Event[] = [
   {
@@ -13,7 +14,7 @@ const mockEvents: Event[] = [
     time: "4:00 PM",
     venue: "MOI INTERNATIONAL SPORTS CENTRE (MISC), KASARANI",
     location: "Nairobi, Kenya",
-    image: "https://s3.amazonaws.com/tikiti.ke/01K3TG4B17ADWFSYH0WE7PS33Z.jpeg",
+    image: kenyaVsGambia, // Use local asset
     teams: {
       home: { name: "Kenya", flag: "🇰🇪" },
       away: { name: "Gambia", flag: "🇬🇲" }
@@ -33,7 +34,7 @@ const mockEvents: Event[] = [
     time: "4:00 PM", 
     venue: "MOI INTERNATIONAL SPORTS CENTRE (MISC), KASARANI",
     location: "Nairobi, Kenya",
-    image: "https://s3.amazonaws.com/tikiti.ke/01K3TG349RVC4HVYFJ0G5KE7KQ.jpeg",
+    image: kenyaVsSeychelles, // Use local asset
     teams: {
       home: { name: "Kenya", flag: "🇰🇪" },
       away: { name: "Seychelles", flag: "🇸🇨" }
