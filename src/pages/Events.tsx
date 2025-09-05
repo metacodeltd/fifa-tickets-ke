@@ -6,26 +6,26 @@ import kenyaVsGambia from "@/assets/kenya-vs-gambia.jpeg";
 import kenyaVsSeychelles from "@/assets/kenya-vs-seychelles.jpeg";
 // Mock data - TODO: Replace with Supabase integration
 const mockEvents: Event[] = [
-  {
-    id: "1",
-    title: "Kenya vs Gambia",
-    description: "2026 World Cup Qualifiers",
-    date: "FRIDAY 5TH, SEPTEMBER",
-    time: "4:00 PM",
-    venue: "MOI INTERNATIONAL SPORTS CENTRE (MISC), KASARANI",
-    location: "Nairobi, Kenya",
-    image: kenyaVsGambia, // Use local asset
-    teams: {
-      home: { name: "Kenya", flag: "🇰🇪" },
-      away: { name: "Gambia", flag: "🇬🇲" }
-    },
-    categories: [
-      { id: "1", name: "Regular", price: 300, currency: "KES", available: 1000 },
-      { id: "2", name: "Silver", price: 500, currency: "KES", available: 500 },
-      { id: "3", name: "VIP", price: 2000, currency: "KES", available: 200 },
-      { id: "4", name: "VVIP", price: 5000, currency: "KES", available: 100 }
-    ]
-  },
+  // {
+  //   id: "1",
+  //   title: "Kenya vs Gambia",
+  //   description: "2026 World Cup Qualifiers",
+  //   date: "FRIDAY 5TH, SEPTEMBER",
+  //   time: "4:00 PM",
+  //   venue: "MOI INTERNATIONAL SPORTS CENTRE (MISC), KASARANI",
+  //   location: "Nairobi, Kenya",
+  //   image: kenyaVsGambia, // Use local asset
+  //   teams: {
+  //     home: { name: "Kenya", flag: "🇰🇪" },
+  //     away: { name: "Gambia", flag: "🇬🇲" }
+  //   },
+  //   categories: [
+  //     { id: "1", name: "Regular", price: 300, currency: "KES", available: 1000 },
+  //     { id: "2", name: "Silver", price: 500, currency: "KES", available: 500 },
+  //     { id: "3", name: "VIP", price: 2000, currency: "KES", available: 200 },
+  //     { id: "4", name: "VVIP", price: 5000, currency: "KES", available: 100 }
+  //   ]
+  // },
   {
     id: "2", 
     title: "Kenya vs Seychelles",
