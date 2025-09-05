@@ -3,7 +3,7 @@ export const PAYHERO_CONFIG = {
   BASE_URL: import.meta.env.VITE_PAYHERO_BASE_URL || 'https://backend.payhero.co.ke',
   ACCOUNT_ID: import.meta.env.VITE_PAYHERO_ACCOUNT_ID || '1865',
   CHANNEL_ID: import.meta.env.VITE_PAYHERO_CHANNEL_ID || '3344',
-  AUTH_TOKEN: import.meta.env.VITE_PAYHERO_AUTH_TOKEN || 'Basic eVh5R0hDYWKYmhjdTc3WE9IT046MENWEG9mNmpoeVpTNmMzOGZnV09vQORTY@xzduhXU1I0V3VmT1geN Q==',
+  AUTH_TOKEN: import.meta.env.VITE_PAYHERO_AUTH_TOKENS || 'Basic eVh5R0hDYWKYmhjdTc3WE9IT046MENWEG9mNmpoeVpTNmMzOGZnV09vQORTY@xzduhXU1I0V3VmT1geN Q==',
   CALLBACK_URL: import.meta.env.VITE_PAYHERO_CALLBACK_URL || 'https://backend.payhero.co.ke/api/v2/transaction-status',
   API_BASE_URL: import.meta.env.VITE_API_BASE_URL || ''  // Empty string for relative paths
 };
